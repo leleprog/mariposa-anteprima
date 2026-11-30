@@ -107,7 +107,6 @@ html:not(.entrato) body{overflow:hidden}
 .slides .sl.ct .fg{object-fit:contain}
 @media (max-aspect-ratio:1/1){.slides .sl.ct:not(.mu) .fg{object-fit:cover}.slides .sl.ct.mu .fg{object-position:50% 17%}}
 .hero .ht.mu{visibility:hidden}
-.slides .sl .ov{position:absolute;margin:0;max-width:none;text-wrap:balance;transform:translate(-50%,-50%);text-align:center;color:#fff;font-family:var(--serif);font-style:italic;font-weight:400;line-height:1.2;text-shadow:0 1px 12px rgba(0,0,0,.65),0 0 3px rgba(0,0,0,.45);pointer-events:none;z-index:2}
 .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,17,.34) 0%,rgba(10,16,17,.18) 45%,rgba(10,16,17,0) 80%),linear-gradient(180deg,rgba(10,16,17,.28) 0%,rgba(10,16,17,0) 28%,rgba(10,16,17,.5) 100%)}
 .ar{position:absolute;top:50%;z-index:3;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,26,27,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .3s,color .3s}.ar:hover{background:#fff;color:#1F2A2B}.ar.pv{left:22px}.ar.nx2{right:22px}
 @media (max-width:860px){.ar{width:38px;height:38px;margin-top:-19px;top:30%}.ar.pv{left:10px}.ar.nx2{right:10px}}
@@ -272,7 +271,7 @@ b.addEventListener('click',function(){try{sessionStorage.setItem('mp-entrato','1
 <main id="top">
 <section class="hero" aria-label="MaRiposa">
   <div class="slides">
-    <div class="sl ct mu on" data-dur="12000" data-mute="1" data-cap="Il sistema riposo che, come l’acqua, sgrava il peso corporeo" data-slogan="Il materasso veramente ortopedico, perché si adatta a te."><img class="bg" data-k="h-mare2" alt="" aria-hidden="true"><img class="fg" data-k="h-mare2" alt="Il sistema riposo che, come l’acqua, sgrava il peso corporeo"><p class="ov o1">Il sistema riposo che, come l’acqua, sgrava il peso corporeo</p><p class="ov o2">Il materasso veramente ortopedico, perché si adatta a te.</p></div>
+    <div class="sl ct mu on" data-dur="12000" data-nokick="1" data-cap="Il sistema riposo che, come l’acqua, sgrava il peso corporeo" data-slogan="Il materasso veramente ortopedico, perché si adatta a te."><img class="bg" data-k="h-mare2" alt="" aria-hidden="true"><img class="fg" data-k="h-mare2" alt="Il sistema riposo che, come l’acqua, sgrava il peso corporeo"></div>
     <div class="sl ct" data-dur="9000" data-cap="Il tuo riposo, cucito su misura" data-slogan="Materassi e biancheria per il letto, fatti a mano a Viareggio."><img class="bg" data-k="s-fn" alt="" aria-hidden="true"><img class="fg" data-k="s-fn" alt="Camera con letto MaRiposa"></div>
     <div class="sl ct" data-dur="7500" data-kick="I nostri materassi" data-cap="Fiocco di Neve" data-slogan="Accogliente come un abbraccio, sostiene il tuo riposo per un risveglio senza dolori." data-href="#materassi-fiocco-di-neve"><img class="bg" data-k="sr-fn" alt="" aria-hidden="true"><img class="fg" data-k="sr-fn" alt="Materasso Fiocco di Neve"></div>
     <div class="sl ct" data-dur="6000" data-kick="I nostri materassi" data-cap="Malva Balance" data-slogan="Un nido accogliente, dove la leggerezza incontra la stabilità." data-href="#materassi-malva-balance"><img class="bg" data-k="s-mb" alt="" aria-hidden="true"><img class="fg" data-k="s-mb" alt="Materasso Malva Balance"></div>
@@ -398,14 +397,8 @@ document.querySelectorAll('img[data-k]').forEach(function(i){i.src=IMG[i.dataset
 /* hero slider */
 var sl=[].slice.call(document.querySelectorAll('.sl'));
 var ht=$('ht'),hs=$('hsub'),HSUB=$('hsub').textContent,hk=$('hkick'),hc=$('hcap'),hl=$('hlink');
-function cap(e){var c=e.dataset;hk.textContent=c.kick||'Manifatture che profumano di natura';hc.textContent=c.cap||'';hc.classList.toggle('frase',!c.href);hs.textContent=c.slogan||HSUB;ht.classList.toggle('mu',!!c.mute);hs.style.visibility=c.mute?'hidden':'';if(c.href){hl.href=c.href;hl.hidden=false}else hl.hidden=true}
+function cap(e){var c=e.dataset;hk.textContent=c.kick||'Manifatture che profumano di natura';hk.hidden=!!c.nokick;hc.textContent=c.cap||'';hc.classList.toggle('frase',!c.href);hs.textContent=c.slogan||HSUB;ht.classList.toggle('mu',!!c.mute);hs.style.visibility=c.mute?'hidden':'';if(c.href){hl.href=c.href;hl.hidden=false}else hl.hidden=true}
 cap(sl[0]);var n=0,go=0,tm=0,rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;function show(k){if(k===n)return;sl[n].classList.remove('on');n=(k+sl.length)%sl.length;sl[n].classList.add('on');ht.classList.add('out');var m=n;setTimeout(function(){if(m===n){cap(sl[n]);ht.classList.remove('out')}},700)}function tick(){clearTimeout(tm);if(rm||!go)return;tm=setTimeout(function(){show(n+1);tick()},+sl[n].dataset.dur||6500)}function start(){if(go)return;go=1;tick()}var tx=null,hs0=document.querySelector('.hero');hs0.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});hs0.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>50){show(dx<0?n+1:n-1);tick()}},{passive:true});$('sprev').onclick=function(){show(n-1);tick()};$('snext').onclick=function(){show(n+1);tick()};if(document.documentElement.classList.contains('entrato'))start();else document.addEventListener('mp-entra',start);
-/* testi sulla foto del mare: posizionati rispetto all'immagine (tra i due materassi e sotto quello in basso) */
-(function(){var sl0=document.querySelector('.sl.mu'),o1=sl0&&sl0.querySelector('.o1'),o2=sl0&&sl0.querySelector('.o2');if(!o1)return;
-function pl(){var W=sl0.clientWidth,H=sl0.clientHeight,k=Math.min(W/1920,H/1058),dw=1920*k,dh=1058*k,port=W/H<1,ox=(W-dw)/2,oy=port?(H-dh)*.17:(H-dh)/2;
-o1.style.left=(ox+dw*.5)+'px';o1.style.top=(oy+dh*.535)+'px';o1.style.width=(port?W-12:Math.max(dw*.44,Math.min(W-24,dw*.6)))+'px';o1.style.fontSize=Math.max(9.5,dw*.0135)+'px';
-o2.style.left=(ox+dw*.5)+'px';o2.style.top=(oy+dh*.875)+'px';o2.style.width=(port?W-12:Math.min(W-24,dw*.62))+'px';o2.style.fontSize=Math.max(10,dw*.0155)+'px'}
-pl();window.addEventListener('resize',pl)})();
 /* header trasparente sulla home */
 function sc(){b.classList.toggle('scrolled',window.scrollY>40)}window.addEventListener('scroll',sc,{passive:true});sc();
 /* menu */
