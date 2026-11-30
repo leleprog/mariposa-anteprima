@@ -464,5 +464,6 @@ o.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:tr
 o.addEventListener('touchend',function(e){if(x0===null||L.length<2)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)show(c+(d<0?1:-1))});
 document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('img,.sl,.slides,.gal,.th,.gal2,.sch,#pz,#lb'))e.preventDefault()});
 document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()})})()</script>
+<style>#chi-siamo p{text-align:justify;-webkit-hyphens:auto;hyphens:auto}</style>
 </body>
 </html>
